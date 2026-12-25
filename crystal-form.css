@@ -1,0 +1,89 @@
+/* Page and form parts of the final design (25 Dec 2026). Put class="crystal-page" on <body> (or on the box that holds the form): nothing outside it changes. */
+.crystal-page{--bg:#e9eff7;--ink:#14233d;--soft:#4a5b75;--line:#cbd7e6;--edge:#7f94b0;--main:#1f4f8f;--deep:#163c70;--tint:#e8f0fa;--bad:#b3261e;--amber:#fff4dc;--ok:#067647;margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.crystal-page *{box-sizing:border-box}
+.crystal-page [hidden]{display:none!important}
+.crystal-page main{max-width:480px;margin:0 auto;padding:14px 14px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.crystal-page main.wide{max-width:1100px}
+.crystal-page p{margin:0}
+.crystal-page h2{margin:0;font-size:22px;line-height:1.3;text-wrap:balance}
+.crystal-page .card{background:#fff;border-radius:18px;padding:20px 16px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;border:1px solid var(--line)}
+.crystal-page .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+/* boxes to write in */
+.crystal-page .field{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0}
+.crystal-page .field label{font-weight:700;font-size:16px}
+.crystal-page .field input:not([type=radio],[type=checkbox],[type=hidden],.pin),.crystal-page select,.crystal-page textarea{width:100%;min-width:0;min-height:54px;padding:10px 14px;font:inherit;font-size:18px;color:inherit;background:#fff;border:1.5px solid var(--edge);border-radius:12px}
+.crystal-page .field input.num.num{font-size:21px;font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.crystal-page .field input:not(.pin):focus,.crystal-page select:focus,.crystal-page textarea:focus{outline:3px solid #a9c8ec;border-color:var(--main)}
+.crystal-page .field [aria-invalid]:not(.pin){border-color:var(--bad)!important;background:#fff8f7}
+.crystal-page .hint{color:var(--soft);font-size:15px}
+.crystal-page .err{background:#fdeceb;color:var(--bad);border-radius:12px;padding:11px 14px;font-weight:700;font-size:16px;line-height:1.4}
+/* PIN in boxes: made from <input data-pin="4"> */
+.crystal-page .pinbox{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:12px;align-items:center}
+.crystal-page .lay{position:relative}
+.crystal-page .cells{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.crystal-page .cells i{height:56px;display:grid;place-items:center;font-style:normal;font-size:25px;font-weight:700;line-height:1;color:var(--deep);background:#fff;border:1.5px solid var(--edge);border-radius:12px}
+.crystal-page .cells i.at{outline:3px solid #a9c8ec;border-color:var(--main)}
+.crystal-page .lay:has([aria-invalid]) .cells i{border-color:var(--bad);background:#fff8f7}
+.crystal-page .lay input.pin{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;opacity:0;font-size:18px;cursor:text}
+/* numbered parts: <div class="step"><h3><i>1</i>Type of leave</h3> … */
+.crystal-page .step{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;border:0;margin:0;padding:0;min-width:0}
+.crystal-page .step+.step{margin-top:8px}
+.crystal-page .step h3,.crystal-page .step legend{margin:0;padding:0;font-size:18px;font-weight:700;line-height:1.3;display:flex;align-items:center;gap:10px}
+.crystal-page .step legend{margin-bottom:12px}
+.crystal-page .step h3 i,.crystal-page .step legend i{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;font-style:normal;font-size:16px;color:#fff;background:var(--main)}
+/* long list: made from <select data-choose> */
+.crystal-page .choose{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:10px;align-items:center;width:100%;min-height:58px;padding:10px 14px;text-align:left;font:inherit;font-size:18px;color:var(--soft);background:#fff;border:1.5px solid var(--edge);border-radius:14px;cursor:pointer;touch-action:manipulation}
+.crystal-page .choose.set{font-weight:700;color:var(--ink);background:var(--tint);border-color:var(--main)}
+.crystal-page .choose svg{width:24px;height:24px;fill:none;stroke:var(--main);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.crystal-page .choose:focus-visible,.crystal-page .kind:focus-visible{outline:3px solid #f0a92e;outline-offset:2px}
+.crystal-page .kinds{overflow-y:auto;overscroll-behavior:contain;display:grid;gap:8px;padding:4px 4px 18px;margin:0 -4px}
+.crystal-page .kind{display:grid;gap:1px;min-height:54px;align-content:center;padding:9px 14px;text-align:left;font:inherit;line-height:1.35;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:13px;cursor:pointer;touch-action:manipulation}
+.crystal-page .kind small{font-size:15px;color:var(--soft)}
+.crystal-page .kind[aria-pressed=true]{background:var(--tint);border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main)}
+/* one of a few: <label class="pick"><input type="radio"><span><b>…</b><small>…</small></span></label> */
+.crystal-page .pick{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:center;min-height:64px;padding:10px 14px;border:1.5px solid var(--edge);border-radius:14px;cursor:pointer}
+.crystal-page .pick:has(:checked){background:var(--tint);border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main)}
+.crystal-page .pick:has(:focus-visible){outline:3px solid #a9c8ec}
+.crystal-page .pick input{width:22px;height:22px;margin:0;accent-color:var(--main)}
+.crystal-page .pick b{display:block;line-height:1.35}
+.crystal-page .pick small{display:block;font-size:15px;color:var(--soft);line-height:1.35}
+.crystal-page .upload{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:14px;border:1.5px dashed var(--edge);border-radius:14px;background:#f7faff;text-align:center}
+/* "You are sending", just above the main button */
+.crystal-page .sum{background:var(--tint);border-radius:14px;padding:13px 16px;line-height:1.4}
+.crystal-page .sum span{display:block;font-size:15px;color:var(--soft)}
+.crystal-page .sum b{display:block;font-size:19px}
+/* messages and states */
+.crystal-page .note{background:var(--amber);border-radius:12px;padding:12px 14px}
+.crystal-page .good{background:#e7f6ee;color:var(--ok);border-radius:14px;padding:12px 16px;font-weight:700}
+.crystal-page .wait{background:var(--amber);border:1px solid #e3bf74;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.crystal-page .wait b{font-size:18px;line-height:1.35}
+.crystal-page .state{justify-self:start;border-radius:20px;padding:2px 12px;font-size:15px;font-weight:700;color:#fff;background:#8a5200}
+.crystal-page .wait.info{background:var(--tint);border-color:#a9c4e6}
+.crystal-page .wait.info .state{background:var(--main)}
+.crystal-page .wait.bad{background:#fdeceb;border-color:#e9aaa5}
+.crystal-page .wait.bad .state{background:var(--bad)}
+.crystal-page .person{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:13px 16px;gap:12px}
+.crystal-page .person b{display:block;font-size:19px;line-height:1.3}
+.crystal-page .person span{display:block;color:var(--soft);font-size:16px;line-height:1.4}
+/* tables and the last screen */
+.crystal-page table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.35}
+.crystal-page caption{text-align:left;font-weight:700;font-size:18px;padding-bottom:6px}
+.crystal-page th,.crystal-page td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.crystal-page thead th{color:var(--soft);font-size:15px;border-bottom:2px solid var(--main)}
+.crystal-page dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);line-height:1.4}
+.crystal-page dt,.crystal-page dd{padding:10px 0;border-bottom:1px dashed var(--edge)}
+.crystal-page dt{color:var(--soft);padding-right:18px}
+.crystal-page dd{margin:0;font-weight:700;text-align:right}
+.crystal-page .tick{justify-self:center;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#2fb573,#067647);box-shadow:inset 0 2px 1px rgba(255,255,255,.6),0 4px 0 #04502f}
+.crystal-page .tick svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* windows over the page */
+.crystal-page dialog{width:min(400px,calc(100vw - 28px));border:0;border-radius:20px;padding:22px 18px;text-align:center;color:var(--ink);box-shadow:0 20px 50px rgba(16,40,80,.4)}
+.crystal-page dialog[open]{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;animation:crystal-pop .2s ease-out}
+.crystal-page dialog::backdrop{background:rgba(16,35,70,.55)}
+@keyframes crystal-pop{from{transform:translateY(16px);opacity:0}}
+.crystal-page dialog.sheet{width:100%;max-width:480px;max-height:88dvh;margin:auto auto 0;padding:14px 14px 0;border-radius:20px 20px 0 0;text-align:left;overflow:hidden}
+.crystal-page dialog.sheet[open]{grid-template-rows:auto minmax(0,1fr)}
+.crystal-page .bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media (min-width:560px){.crystal-page main{padding-top:28px}.crystal-page dialog.sheet{margin:auto;border-radius:20px}}
+@media (hover:hover){.crystal-page .kind:hover,.crystal-page .pick:hover,.crystal-page .choose:hover{border-color:var(--main)}}
+@media (prefers-reduced-motion:reduce){.crystal-page dialog[open]{animation:none}}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#87ceeb">
+<title>Excel in 28 days</title>
+<meta name="claude:search" content="A phone-friendly Excel course app with one short lesson for each of 28 days. The learner writes real formulas in a small practice sheet that checks them, sorts, filters and builds pivots, then ticks a task for their own file. A searchable formula book in Hindi-English mix has two tabs, Excel 2007 and Google Sheets, with copy buttons. Sky blue heading, blue crystal buttons, progress board. Also called Excel daily practice, Excel learning tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="crystal.css">
+<link rel="stylesheet" href="crystal-form.css">
+<style>
+:root,:root[data-theme]{color-scheme:light}
+html{scroll-padding-top:12px}
+body{overflow-x:clip}
+.crystal-page h1,.crystal-page h2{overflow-wrap:anywhere}
+code{font:600 .94em ui-monospace,SFMono-Regular,Consolas,"Roboto Mono",monospace;background:var(--tint);color:var(--deep);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
+.crystal-head svg{width:64px;height:64px;display:block;filter:drop-shadow(0 2px 3px rgba(16,40,80,.3))}
+.crystal{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+/* home */
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.figs div+div{border-left:1px solid var(--line)}
+.figs b{display:block;font-size:30px;line-height:1.1;color:var(--deep);font-variant-numeric:tabular-nums}
+.figs span{font-size:15px;color:var(--soft)}
+.week{display:grid;gap:8px}
+.week h3{margin:0;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.week h3 span{color:var(--soft);font-weight:400;font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.tile{height:48px;padding:0;font:700 17px/1 inherit;font-family:inherit;color:var(--deep);background:#fff;border:1.5px solid var(--edge);border-radius:11px;cursor:pointer;touch-action:manipulation;font-variant-numeric:tabular-nums}
+.tile.part{background:linear-gradient(0deg,#bcd9f5 45%,#fff 45%)}
+.tile.done{color:#fff;background:linear-gradient(#2fb573,#067647);border-color:#04502f}
+.tile.now{outline:3px solid #f0a92e;outline-offset:1px}
+.tile:focus-visible{outline:3px solid #14234f;outline-offset:2px}
+.saved{text-align:center;color:var(--soft);font-size:15px}
+/* sheet */
+.sheet-box{overflow-x:auto;border:1.5px solid var(--edge);border-radius:12px;background:#fff}
+.crystal-page .grid{border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.25}
+.crystal-page .grid th,.crystal-page .grid td{border:0;border-right:1px solid #dbe4ef;border-bottom:1px solid #dbe4ef;padding:8px 6px;white-space:pre}
+.crystal-page .grid tr>:last-child{border-right:0}.crystal-page .grid tbody tr:last-child>*{border-bottom:0}
+.crystal-page .grid thead th,.crystal-page .grid tbody th{background:#eef3f9;color:var(--soft);font-weight:400;font-size:13px;text-align:center;padding:5px 4px;border-bottom:1px solid #c5d2e2}
+.crystal-page .grid tbody th{width:28px}
+.crystal-page .grid .hd td{font-weight:700;background:#dcebfb;color:var(--deep)}
+.crystal-page .grid .n{text-align:right}
+.crystal-page .grid .goal{background:#fff7b8;box-shadow:inset 0 0 0 2px #14234f;font-weight:700}
+.crystal-page .grid .fill{background:#fffbdc}
+.crystal-page .grid .hit{background:#e7f6ee;box-shadow:inset 0 0 0 2px #067647;font-weight:700}
+.crystal-page .grid.tap td{padding:0}.crystal-page .grid.tap td button{display:block;width:100%;min-height:44px;padding:6px;font:inherit;color:inherit;text-align:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+.crystal-page .grid.tap td button:focus-visible{outline:3px solid #f0a92e;outline-offset:-3px}
+.sheet-name{font-size:15px;font-weight:700;color:var(--soft);margin-bottom:-8px!important}
+@media(max-width:420px){.crystal-page .grid.five{font-size:13px}.crystal-page .grid.five td{padding:8px 3px}.crystal-page .grid.five tbody th{width:20px;padding:5px 2px}.crystal-head h1{font-size:25px}.crystal-head svg{width:56px;height:56px}}
+/* lesson */
+.learn{display:grid;gap:12px}
+.parts{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.parts li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;align-items:center;background:#f7faff;border-radius:10px;padding:8px 10px;font-size:16px;line-height:1.35}
+.parts code{background:none;padding:0;font-size:15px}
+.path{margin:0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:p}
+.path li{counter-increment:p;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;background:#f7faff;border-radius:10px;padding:8px 10px;font-weight:700;font-size:16px;line-height:1.35}
+.path li::before{content:counter(p);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#a9def8;color:#28226e;font-size:15px}
+/* practice */
+.ex{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-top:16px;border-top:1px dashed var(--edge)}
+.ex:first-of-type{border-top:0;padding-top:0}
+.ex .q{font-weight:700;line-height:1.4}
+.ex .q small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.crystal-page .field textarea.fx{resize:none;display:block;overflow-wrap:anywhere;font:600 16px/1.4 ui-monospace,SFMono-Regular,Consolas,"Roboto Mono",monospace;background:#fffef2;padding:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .crystal.small{font:600 14px/1.2 ui-monospace,SFMono-Regular,Consolas,"Roboto Mono",monospace;padding:6px 11px;min-width:44px}
+.opt{min-height:54px;padding:10px 14px;text-align:left;font:inherit;line-height:1.35;color:inherit;background:#fff;border:1.5px solid var(--edge);border-radius:13px;cursor:pointer;touch-action:manipulation}
+.opt:focus-visible{outline:3px solid #f0a92e;outline-offset:2px}
+.opt.no{background:#fdeceb;border-color:#e9aaa5;color:var(--bad)}
+.opt.yes{background:#e7f6ee;border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts{display:grid;gap:8px}
+.good small{display:block;font-weight:400;font-size:16px;color:#0b4a30}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.crystal-page .controls label{font-size:15px;font-weight:700;display:grid;gap:4px}
+.crystal-page .controls select{min-height:48px;padding:6px 10px;font-size:16px}
+.crystal-page .pick input[type=checkbox]{accent-color:#067647}
+#list{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.book article{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;justify-items:start;padding-top:14px;border-top:1px solid var(--line)}
+.book h3{margin:0;font-size:18px;line-height:1.3;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.book h3 span{font-size:13px;color:#0b4a30;background:#e7f6ee;border-radius:20px;padding:1px 10px}
+.book .copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;background:#fffef2;border:1.5px solid var(--edge);border-radius:12px;padding:8px 8px 6px 12px}
+.book code{background:none;padding:0;font-size:15px;line-height:1.45}
+.book .tip{font-size:15px;color:var(--soft)}
+</style>
+</head>
+<body class="crystal-page">
+<main id="app">
+  <div class="crystal-mast">
+    <header class="crystal-head"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="6" width="56" height="52" rx="9" fill="#28226e"/><path d="M10 20h13v10H10zM26 20h13v10H26zM42 20h12v10H42zM10 33h13v9H10zM42 33h12v9H42zM10 45h13v8H10zM26 45h13v8H26zM42 45h12v8H42z" fill="#fff"/><path d="M26 33h13v9H26z" fill="#ffeb00"/><path d="M10 11h44v6H10z" fill="#a9def8"/></svg><div><h1>Excel in 28 days</h1><p>One short task a day, on your phone</p></div></header>
+    <div class="crystal-run"><p>Learn a little every day. On your own files, always practise on a copy.</p><p aria-hidden="true">Learn a little every day. On your own files, always practise on a copy.</p></div>
+  </div>
+  <div id="view" style="display:grid;grid-template-columns:minmax(0,1fr);gap:14px"><section class="card"><h2>Opening your course</h2></section></div>
+</main>
+<dialog id="ask"><h2>Start again from day 1?</h2><p>All ticks and answers will be cleared on every device.</p><button class="crystal light" data-a="keep">Keep my progress</button><button class="crystal light small" data-a="wipe" style="justify-self:center">Clear everything</button></dialog>
+<script src="crystal-keys.js"></script>
+<script src="engine.js"></script>
+<script src="lessons.js"></script>
+<script src="book.js"></script>
+<script src="book-excel.js"></script>
+<script src="app.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>

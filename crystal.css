@@ -1,0 +1,42 @@
+/* Crystal 3D buttons. Use: <button class="crystal">Save</button>  <button class="crystal light">Back</button>
+   Colour on any parent (or the button): crystal-blue (default), crystal-green, crystal-mirror */
+:root,.crystal-blue{--k-glow:rgba(125,205,255,.85);--k1:#4c86cf;--k2:#2560ac;--k3:#174a8c;--k4:#1f62b3;--k-edge:#103763;--k-sh:rgba(16,55,99,.32);--k-txt:#163c70;--l-glow:rgba(150,205,250,.75);--l1:#eaf3fc;--l2:#d3e4f5;--l-line:#9dbcdd;--l-edge:#86a9cf}
+.crystal-green{--k-glow:rgba(125,245,222,.8);--k1:#2ca596;--k2:#0f766e;--k3:#0a5f58;--k4:#0f7d73;--k-edge:#073f3b;--k-sh:rgba(7,63,59,.3);--k-txt:#0a4f4a;--l-glow:rgba(150,235,220,.7);--l1:#e9f8f5;--l2:#d0ebe5;--l-line:#9accc3;--l-edge:#83b5ab}
+.crystal{position:relative;isolation:isolate;overflow:hidden;min-height:56px;border:0;border-radius:17px;padding:10px 16px;margin-bottom:6px;font:inherit;font-weight:700;font-size:17px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);cursor:pointer;touch-action:manipulation;transition:transform .08s,box-shadow .08s;
+ background:radial-gradient(85% 75% at 50% 118%,var(--k-glow),transparent 70%),linear-gradient(180deg,var(--k1) 0%,var(--k2) 49%,var(--k3) 51%,var(--k4) 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.38),inset 0 2px 1px rgba(255,255,255,.75),inset 0 -2px 5px var(--k-glow),0 6px 0 var(--k-edge),0 13px 18px var(--k-sh)}
+/* the light on the top of the glass, kept above the words so that they stay easy to read */
+.crystal::before{content:"";position:absolute;z-index:-1;left:6px;right:6px;top:3px;height:36%;border-radius:13px 13px 50% 50%/13px 13px 9px 9px;background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.1))}
+/* a streak of light that runs across on press */
+.crystal::after{content:"";position:absolute;z-index:-1;top:-20%;bottom:-20%;left:12%;width:26px;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);transition:left .45s ease-out}
+.crystal:hover:not(:disabled)::after,.crystal:active:not(:disabled)::after,.crystal.down::after{left:84%}
+.crystal:active:not(:disabled),.crystal.down{transform:translateY(5px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.38),inset 0 2px 1px rgba(255,255,255,.6),inset 0 -2px 5px var(--k-glow),0 1px 0 var(--k-edge),0 3px 5px var(--k-sh)}
+.crystal:disabled{opacity:.6;cursor:default}
+.crystal:focus-visible{outline:3px solid #f0a92e;outline-offset:3px}
+.crystal.light{font-size:16px;color:var(--k-txt);text-shadow:0 1px 0 rgba(255,255,255,.9);background:radial-gradient(85% 75% at 50% 118%,var(--l-glow),transparent 72%),linear-gradient(180deg,#fff 0%,var(--l1) 49%,var(--l2) 51%,var(--l1) 100%);box-shadow:inset 0 0 0 1px var(--l-line),inset 0 2px 1px #fff,inset 0 -2px 5px rgba(255,255,255,.9),0 5px 0 var(--l-edge),0 11px 15px var(--k-sh)}
+.crystal.light:active:not(:disabled),.crystal.light.down{box-shadow:inset 0 0 0 1px var(--l-line),inset 0 2px 1px #fff,0 1px 0 var(--l-edge),0 3px 5px var(--k-sh)}
+/* silver mirror */
+.crystal-mirror .crystal,.crystal.crystal-mirror{color:#0f2b50;text-shadow:0 1px 0 rgba(255,255,255,.75);background:linear-gradient(180deg,#fdfeff 0%,#d9e2ec 30%,#c3cfdc 49%,#a9b9ca 51%,#cdd8e3 78%,#f6f9fc 100%);box-shadow:inset 0 0 0 1px #8496aa,inset 0 0 0 3px rgba(255,255,255,.75),0 6px 0 #66788c,0 13px 18px rgba(40,56,76,.32)}
+.crystal-mirror .crystal::before,.crystal.crystal-mirror::before{display:none}
+.crystal-mirror .crystal:active:not(:disabled),.crystal-mirror .crystal.down,.crystal.crystal-mirror.down{box-shadow:inset 0 0 0 1px #8496aa,inset 0 0 0 3px rgba(255,255,255,.75),0 1px 0 #66788c,0 3px 5px rgba(40,56,76,.35)}
+/* small button: Show, Close, Remove, Forgot PIN?, Not you? (never a plain link) */
+.crystal.small{min-height:44px;padding:6px 14px;border-radius:13px;font-size:15px;margin-bottom:4px}
+.crystal.light.small{box-shadow:inset 0 0 0 1px var(--l-line),inset 0 2px 1px #fff,0 4px 0 var(--l-edge),0 7px 10px var(--k-sh)}
+.crystal.light.small:active:not(:disabled),.crystal.light.small.down{box-shadow:inset 0 0 0 1px var(--l-line),inset 0 2px 1px #fff,0 1px 0 var(--l-edge),0 3px 5px var(--k-sh)}
+.crystal svg{width:22px;height:22px;margin:-3px 8px 0 0;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+/* heading (final, 25 Dec 2026): sky blue box, words in the dark blue of the logo, logo on the left; the yellow moving notice is its lower edge */
+.crystal-mast{border-radius:18px;box-shadow:0 4px 0 #cdbb00,0 12px 20px rgba(16,55,99,.16)}
+.crystal-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;color:#28226e;background:linear-gradient(#a9def8,#74c5ee);border-radius:18px 18px 0 0;padding:13px 14px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.crystal-head:last-child{border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 0 #3f93c2}
+.crystal-mast:has(>.crystal-head:last-child){box-shadow:0 12px 20px rgba(16,55,99,.16)}
+.crystal-head>:only-child{grid-column:1/-1}
+.crystal-head img{display:block;width:84px;height:auto;filter:drop-shadow(0 2px 3px rgba(16,40,80,.3))}
+.crystal-head h1{margin:0;font-size:30px;line-height:1.15;letter-spacing:-.01em}
+.crystal-head p{margin:3px 0 0;font-size:clamp(14px,4.1vw,17px);font-weight:700;line-height:1.3;text-wrap:balance}
+/* one line, always from right to left, on every device; it stops under a finger. Write the text twice, the second with aria-hidden="true" */
+.crystal-run{display:flex;overflow:hidden;background:#ffeb00;border-radius:0 0 18px 18px}
+.crystal-run p{flex:none;margin:0;padding:8px 60px 8px 0;font-weight:700;font-size:15px;color:#14234f;white-space:nowrap;animation:crystal-run 18s linear infinite}
+.crystal-run:hover p,.crystal-run:active p{animation-play-state:paused}
+@keyframes crystal-run{to{transform:translateX(-100%)}}
+@media (max-width:359px){.crystal-head{gap:11px}.crystal-head img{width:70px}}
+@media (prefers-reduced-motion:reduce){.crystal,.crystal::after{transition:none}}
